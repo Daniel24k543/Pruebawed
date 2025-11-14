@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { eq, or, desc, asc, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, couples, moments, drawings, diaryEntries, calendarEvents, privateRooms, customizations } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +89,256 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+export async function getUserById(id: number) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot get user: database not available");
+    return undefined;
+  }
+
+  const result = await db.select().from(users).where(eq(users.id, id)).limit(1);
+
+  return result.length > 0 ? result[0] : undefined;
+}
+
+/**
+ * Couple queries
+ */
+export async function getCoupleByUserId(userId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db
+    .select()
+    .from(couples)
+    .where(
+      or(
+        eq(couples.userId1, userId),
+        eq(couples.userId2, userId)
+      )
+    )
+    .limit(1);
+  
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createCouple(userId1: number, userId2: number, coupleCode: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.insert(couples).values({
+    userId1,
+    userId2,
+    coupleCode,
+  });
+  
+  return result;
+}
+
+/**
+ * Moments queries
+ */
+export async function getMomentsByCouple(coupleId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db
+    .select()
+    .from(moments)
+    .where(eq(moments.coupleId, coupleId))
+    .orderBy(desc(moments.createdAt));
+}
+
+export async function createMoment(coupleId: number, title: string, description: string | null, createdBy: number, type: string = "photo") {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.insert(moments).values({
+    coupleId,
+    title,
+    description,
+    createdBy,
+    type,
+  });
+  
+  return result;
+}
+
+/**
+ * Drawings queries
+ */
+export async function getDrawingsByCouple(coupleId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db
+    .select()
+    .from(drawings)
+    .where(eq(drawings.coupleId, coupleId))
+    .orderBy(desc(drawings.createdAt));
+}
+
+export async function createDrawing(coupleId: number, drawingData: string, title: string | null, createdBy: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.insert(drawings).values({
+    coupleId,
+    drawingData,
+    title,
+    createdBy,
+  });
+  
+  return result;
+}
+
+/**
+ * Diary entries queries
+ */
+export async function getDiaryEntriesByCouple(coupleId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db
+    .select()
+    .from(diaryEntries)
+    .where(eq(diaryEntries.coupleId, coupleId))
+    .orderBy(desc(diaryEntries.entryDate));
+}
+
+export async function createDiaryEntry(coupleId: number, title: string, content: string, mood: string | null, createdBy: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.insert(diaryEntries).values({
+    coupleId,
+    title,
+    content,
+    mood,
+    createdBy,
+  });
+  
+  return result;
+}
+
+/**
+ * Calendar events queries
+ */
+export async function getCalendarEventsByCouple(coupleId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db
+    .select()
+    .from(calendarEvents)
+    .where(eq(calendarEvents.coupleId, coupleId))
+    .orderBy(asc(calendarEvents.eventDate));
+}
+
+export async function createCalendarEvent(coupleId: number, title: string, description: string | null, eventDate: Date, eventType: string, createdBy: number, reminder: number = 1) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.insert(calendarEvents).values({
+    coupleId,
+    title,
+    description,
+    eventDate,
+    eventType,
+    createdBy,
+    reminder,
+  });
+  
+  return result;
+}
+
+/**
+ * Private rooms queries
+ */
+export async function getPrivateRoomsByCouple(coupleId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db
+    .select()
+    .from(privateRooms)
+    .where(eq(privateRooms.coupleId, coupleId))
+    .orderBy(desc(privateRooms.createdAt));
+}
+
+export async function createPrivateRoom(coupleId: number, roomName: string, description: string | null, roomType: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.insert(privateRooms).values({
+    coupleId,
+    roomName,
+    description,
+    roomType,
+  });
+  
+  return result;
+}
+
+/**
+ * Customizations queries
+ */
+export async function getCustomizationsByCouple(coupleId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db
+    .select()
+    .from(customizations)
+    .where(eq(customizations.coupleId, coupleId));
+}
+
+export async function createCustomization(coupleId: number, themeName: string, primaryColor: string | null, secondaryColor: string | null, accentColor: string | null) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.insert(customizations).values({
+    coupleId,
+    themeName,
+    primaryColor,
+    secondaryColor,
+    accentColor,
+  });
+  
+  return result;
+}
+
+/**
+ * Statistics queries
+ */
+export async function getCoupleStatistics(coupleId: number) {
+  const db = await getDb();
+  if (!db) return null;
+  
+  const momentCount = await db
+    .select({ count: sql`COUNT(*)` })
+    .from(moments)
+    .where(eq(moments.coupleId, coupleId));
+  
+  const drawingCount = await db
+    .select({ count: sql`COUNT(*)` })
+    .from(drawings)
+    .where(eq(drawings.coupleId, coupleId));
+  
+  const diaryCount = await db
+    .select({ count: sql`COUNT(*)` })
+    .from(diaryEntries)
+    .where(eq(diaryEntries.coupleId, coupleId));
+  
+  const eventCount = await db
+    .select({ count: sql`COUNT(*)` })
+    .from(calendarEvents)
+    .where(eq(calendarEvents.coupleId, coupleId));
+  
+  return {
+    moments: Number(momentCount[0]?.count || 0),
+    drawings: Number(drawingCount[0]?.count || 0),
+    diaryEntries: Number(diaryCount[0]?.count || 0),
+    events: Number(eventCount[0]?.count || 0),
+  };
+}
