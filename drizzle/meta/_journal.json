@@ -1,5 +1,27 @@
 {
   "version": "7",
   "dialect": "mysql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1763100623529,
+      "tag": "0000_long_black_panther",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1763100664529,
+      "tag": "0001_overrated_jane_foster",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1763100927595,
+      "tag": "0002_wealthy_ben_urich",
+      "breakpoints": true
+    }
+  ]
 }
