@@ -78,6 +78,9 @@ export default function Landing() {
             <a href="#testimonios" className="text-gray-700 hover:text-indigo-600 transition font-medium">
               Testimonios
             </a>
+            <a href="/faq" className="text-gray-700 hover:text-indigo-600 transition font-medium">
+              FAQ
+            </a>
             {isAuthenticated ? (
               <Button
                 onClick={() => logout()}
@@ -124,13 +127,39 @@ export default function Landing() {
               </p>
             </div>
 
-            <div className="flex gap-4 pt-4">
+            <div className="flex gap-4 pt-4 flex-wrap">
               <Button className="bg-gradient-to-r from-indigo-600 to-pink-600 text-white hover:shadow-lg hover:shadow-indigo-200 px-8 py-6 text-lg font-semibold transition-all">
                 Comenzar Gratis
               </Button>
               <Button variant="outline" className="px-8 py-6 text-lg font-semibold border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-50">
                 Ver Demo
               </Button>
+            </div>
+
+            {/* Download Buttons */}
+            <div className="flex gap-4 pt-6 flex-wrap">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.duolove.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition font-semibold"
+              >
+                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3.609 1.814L13.792 12 3.609 22.186a.996.996 0 0 1-.609-.908V2.722c0-.385.22-.738.609-.908zm.318-.318C4.412.779 5.146 0 6.036 0c.675 0 1.314.286 1.764.754l10.277 10.277a1.994 1.994 0 0 1 0 2.822L7.8 23.13c-.45.468-1.089.754-1.764.754-.89 0-1.624-.779-1.909-1.496L21.614 12 3.927 2.496z"/>
+                </svg>
+                Google Play
+              </a>
+              <a
+                href="https://apps.apple.com/app/duolove/id1234567890"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition font-semibold"
+              >
+                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.05 2.29.89 3.08.89.79 0 2.04-1.1 3.28-.95 1.62.05 2.79.91 3.46 2.27-3.27 2.03-2.79 6.02.48 7.56-.6 1.44-1.62 2.58-3.3 3.2zm-3.11-13.42c-.33-2.12 1.61-4.04 3.52-4.3.35 2.34-2.21 4.05-3.52 4.3z"/>
+                </svg>
+                App Store
+              </a>
             </div>
 
             <div className="flex gap-12 pt-8">
@@ -300,8 +329,17 @@ export default function Landing() {
           alt="decoration" 
           className="absolute inset-0 w-full h-full object-cover opacity-20"
         />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 text-center text-white">
-          <p className="text-lg font-semibold mb-2">DuoLove</p>
+        <div className="relative z-10 max-w-7xl mx-auto px-6 text-center text-white space-y-4">
+          <p className="text-lg font-semibold">DuoLove</p>
+          <div className="flex justify-center gap-6 text-sm flex-wrap">
+            <a href="/terms" className="hover:opacity-80 transition">Terminos</a>
+            <span>•</span>
+            <a href="/privacy" className="hover:opacity-80 transition">Privacidad</a>
+            <span>•</span>
+            <a href="/faq" className="hover:opacity-80 transition">FAQ</a>
+            <span>•</span>
+            <a href="/login" className="hover:opacity-80 transition">Iniciar Sesion</a>
+          </div>
           <p className="text-white/80">
             © 2025 DuoLove. Hecho con amor para parejas enamoradas.
           </p>

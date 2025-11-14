@@ -6,14 +6,23 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import Landing from "./pages/Landing";
+import TermsOfService from "./pages/TermsOfService";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import FAQ from "./pages/FAQ";
+import Login from "./pages/Login";
+import HelpBot from "./components/HelpBot";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Landing} />
-      <Route path="/home" component={Home} />
-      <Route path="/dashboard" component={Home} />
-      <Route path="/404" component={NotFound} />
+      <Route path={"/"} component={Landing} />
+      <Route path={"/home"} component={Home} />
+      <Route path={"/login"} component={Login} />
+      <Route path={"/terms"} component={TermsOfService} />
+      <Route path={"/privacy"} component={PrivacyPolicy} />
+      <Route path={"/faq"} component={FAQ} />
+      <Route path={"/404"} component={NotFound} />
+      {/* Final fallback route */}
       <Route component={NotFound} />
     </Switch>
   );
@@ -22,10 +31,11 @@ function Router() {
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider defaultTheme="dark">
+      <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
           <Router />
+          <HelpBot />
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
